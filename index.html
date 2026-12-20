@@ -372,7 +372,12 @@ main .head::after{z-index:0}
 main[data-hub="today"] .head::after{display:none}
 #app{grid-template-columns:220px minmax(0,1fr)}
 main{min-width:0}
+#app.onboarding{grid-template-columns:minmax(0,1fr)}
+#app.onboarding main{margin:0 auto}
 textarea{min-height:92px}
+.obhub{opacity:.75}
+.obhub.on{opacity:1;background:color-mix(in srgb,var(--accent) 16%,var(--card))}
+.obhub.on::after{content:"✓";margin-left:auto;font-weight:800;color:var(--accent)}
 .weather{grid-template-columns:repeat(5,minmax(0,1fr))}
 .subtabs{overflow-x:auto}
 @media (max-width:780px){
