@@ -372,6 +372,7 @@ main .head::after{z-index:0}
 main[data-hub="today"] .head::after{display:none}
 #app{grid-template-columns:220px minmax(0,1fr)}
 main{min-width:0}
+textarea{min-height:92px}
 .weather{grid-template-columns:repeat(5,minmax(0,1fr))}
 .subtabs{overflow-x:auto}
 @media (max-width:780px){
@@ -645,7 +646,7 @@ function loadSample(){
   S.events=[{id:uid(),title:'Gym class',date:t,time:'17:30'},{id:uid(),title:"Sam's birthday dinner",date:d(2),time:'19:00'},{id:uid(),title:'Farmers market',date:d(4),time:''},{id:uid(),title:'Haircut',date:d(9),time:'11:00'}];
   S.weekPri={[weekKey(0)]:[{t:'Finish the lab report',d:false},{t:'Deep clean the kitchen',d:false},{t:'Call Grandma',d:true}]};
   S.energy={date:t,v:'okay'};S.sample=true;
-  S.tasks=[{id:uid(),text:'Renew car registration',date:d(-3),done:false},{id:uid(),text:'Email landlord about the tap',date:d(-1),done:false},{id:uid(),text:'Return the parcel',date:t,done:false},{id:uid(),text:'Plan Sam\'s gift',date:d(1),done:false},{id:uid(),text:'Sort out old photos',date:'',done:false}];
+  S.tasks=[{id:uid(),text:'Book the dentist',date:d(-1),done:true,doneAt:d(-1)},{id:uid(),text:'Pay the phone bill',date:t,done:true,doneAt:t},{id:uid(),text:'Renew car registration',date:d(-3),done:false},{id:uid(),text:'Email landlord about the tap',date:d(-1),done:false},{id:uid(),text:'Return the parcel',date:t,done:false},{id:uid(),text:'Plan Sam\'s gift',date:d(1),done:false},{id:uid(),text:'Sort out old photos',date:'',done:false}];
   S.small={task:'Finish the lab report intro',steps:[{id:uid(),t:'Open the document and just look',d:true},{id:uid(),t:'Write one rough sentence about the aim',d:false},{id:uid(),t:'List the 3 results to mention',d:false},{id:uid(),t:'Tidy it up and save',d:false}]};
   S.weather={};const wv=['sun','part','part','cloud','sun','rain','part','sun','cloud','part','storm','part','sun','part'];for(let i=-60;i<=0;i++)if(i%9!==4)S.weather[d(i)]={v:wv[(i+60)%wv.length],note:''};S.weather[t]={v:'part',note:'Slow start, better after coffee'};
   S.care.log={[t]:{}};S.care.items.slice(0,3).forEach(c=>S.care.log[t][c.id]=true);
@@ -1096,7 +1097,7 @@ V.goals=()=>{const open=S.goals.filter(g=>!g.done),done=S.goals.filter(g=>g.done
       <h2 style="margin:6px 0 2px">${esc(g.title)}</h2>${g.why?`<div class="why">Why: ${esc(g.why)}</div>`:''}${g.due?`<div class="small ${g.done?'muted':dueLabel(g.due)[1]}">${g.done?'Achieved':'Aim for '+niceDate(g.due)}</div>`:''}</div></div>
       ${g.done?'':`<div style="margin-top:10px">${g.ms.map(m=>`<div class="check ${m.d?'done':''}"><input type="checkbox" data-c="msChk" data-g="${g.id}" data-id="${m.id}" ${m.d?'checked':''} aria-label="Done"><span class="txt">${esc(m.t)}</span><button class="ghost sm" data-a="toSmall" data-v="${esc(m.t)}">Make it smaller</button></div>`).join('')}
       <div class="row" style="margin-top:8px"><input id="ms-${g.id}" class="grow" placeholder="Next milestone" data-enter="msAdd" data-id="${g.id}"><button class="sm" data-a="msAdd" data-id="${g.id}">Add</button></div>
-      ${n&&d===n?`<button style="margin-top:12px;width:100%" data-a="goalDone" data-id="${g.id}">🎉 Mark goal achieved</button>`:''}`}</div>`;};
+      ${n&&d===n?`<button style="margin-top:12px;width:100%" data-a="goalDone" data-id="${g.id}">🎉 Mark goal achieved</button>`:''}</div>`}</div>`;};
   return `<div class="head"><h1>Goals</h1><p class="muted">Big goals, broken into milestones you can actually start. Keep it to a few at a time.</p></div>
   <div class="kpis"><div class="kpi"><b>${open.length}</b><span>Goals in progress</span></div><div class="kpi"><b>${S.goals.reduce((a,g)=>a+g.ms.filter(m=>m.d).length,0)}</b><span>Milestones done</span></div><div class="kpi"><b>${done.length}</b><span>Goals achieved</span></div></div>
   <div class="card" style="margin-bottom:16px"><h2>Add a goal</h2><div class="row"><label class="field" style="flex:2">Goal<input id="gTitle" placeholder="e.g. Run a 5K"></label><label class="field">Area<select id="gArea">${AREAS.map(([k,l,ic])=>`<option value="${k}">${ic} ${l}</option>`).join('')}</select></label><label class="field" style="max-width:170px">Target date (optional)<input id="gDue" type="date"></label></div>
