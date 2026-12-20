@@ -365,6 +365,23 @@ html[data-calm="1"] *{animation:none!important}
   .subtabs{display:flex}
   .hbars .hb{grid-template-columns:90px 1fr auto}
 }
+
+/* polish v3 */
+main .head>*{position:relative;z-index:1}
+main .head::after{z-index:0}
+main[data-hub="today"] .head::after{display:none}
+#app{grid-template-columns:220px minmax(0,1fr)}
+main{min-width:0}
+.weather{grid-template-columns:repeat(5,minmax(0,1fr))}
+.subtabs{overflow-x:auto}
+@media (max-width:780px){
+  #app{grid-template-columns:minmax(0,1fr)}
+  main{padding-bottom:220px}
+  .timer{bottom:calc(98px + env(safe-area-inset-bottom))}
+  .timer.idle{display:none}
+  .fab{bottom:calc(104px + env(safe-area-inset-bottom))}
+  body.trun .fab{bottom:calc(158px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -1214,7 +1231,7 @@ function fmt(s){return `${pad(Math.floor(s/60))}:${pad(s%60)}`;}
 function renderTimer(){
   const el=$('#timer');
   if(!S.onboarded){el.innerHTML='';return;}
-  if(T.total===0){el.innerHTML=`<div class="timer"><span class="tl">Focus timer</span>${[5,15,25].map(m=>`<button class="ghost sm" data-a="timer" data-m="${m}" data-l="Focus">${m}m</button>`).join('')}</div>`;return;}
+  document.body.classList.toggle('trun',T.total!==0);if(T.total===0){el.innerHTML=`<div class="timer idle"><span class="tl">Focus timer</span>${[5,15,25].map(m=>`<button class="ghost sm" data-a="timer" data-m="${m}" data-l="Focus">${m}m</button>`).join('')}</div>`;return;}
   el.innerHTML=`<div class="timer" role="timer">${petSVG(40,T.left>0?'happy':'proud')}<div><div class="tt">${fmt(T.left)}</div><div class="tl">${T.body?esc(S.pet.name)+' is with you':esc(T.label)}</div></div>
     ${T.left>0?`<button class="sm" data-a="tToggle">${T.running?'Pause':'Resume'}</button>`:''}<button class="ghost sm" data-a="tStop">${T.left>0?'Stop':'Close'}</button></div>`;
 }
